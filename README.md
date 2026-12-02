@@ -22,6 +22,7 @@ The animation captures the all-English [OpenAI Developers](https://developers.op
 - Open PNG, JPEG, WebP, or BMP images from disk.
 - Recognize Chinese and English text with PaddleOCR.
 - Search OCR text with next/previous navigation and visual highlighting.
+- While searching, only matching text boxes remain visible; clearing the search restores all boxes. Enable **Show match arrow** below the search field to point to the current result, then click a match or use next/previous to move the arrow. The arrow is off by default and hides when there are no matches.
 - Select text directly over the screenshot or copy all recognized lines.
 - Run locally without an account, API key, analytics, or cloud upload.
 - Switch the interface between Chinese and English from Settings; Chinese is the first-run default.
@@ -117,6 +118,7 @@ Useful commands:
 | `npm run dev:electron` | Start only the Electron app |
 | `npm run check` | Run TypeScript, JS tests, Python tests, lint, formatting, and build |
 | `npm run test` | Run renderer unit tests |
+| `npm run test:ui` | Exercise the built search UI in an isolated Electron window using fixture OCR (run `npm run build` first) |
 | `npm run test:ocr` | Run OCR service tests without loading models |
 | `npm run build` | Build Electron main, preload, and renderer bundles |
 | `npm run dist:mac` | Validate and build the unsigned macOS arm64 DMG and ZIP |

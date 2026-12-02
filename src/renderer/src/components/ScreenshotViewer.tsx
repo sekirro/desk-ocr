@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { scaleBox, sortWordsForReadingOrder } from '../lib/geometry'
+import { getMatchArrow, scaleBox, sortWordsForReadingOrder } from '../lib/geometry'
 import type { Messages } from '../lib/i18n'
 import type { OCRResponse, ScreenshotPayload } from '../types/ocr'
 
@@ -8,6 +8,8 @@ type ScreenshotViewerProps = {
   ocr: OCRResponse | null
   matchedIds: string[]
   activeWordId: string | null
+  isSearching: boolean
+  showMatchArrow: boolean
   messages: Messages
 }
 
@@ -21,6 +23,8 @@ export function ScreenshotViewer({
   ocr,
   matchedIds,
   activeWordId,
+  isSearching,
+  showMatchArrow,
   messages
 }: ScreenshotViewerProps): JSX.Element {
   const imageRef = useRef<HTMLImageElement | null>(null)
@@ -71,6 +75,15 @@ export function ScreenshotViewer({
 
   const scaleX = displaySize.width > 0 ? displaySize.width / screenshot.width : 1
   const scaleY = displaySize.height > 0 ? displaySize.height / screenshot.height : 1
+  const visibleBoxes = isSearching
+    ? words.filter((word) => matchedSet.has(word.id))
+    : (ocr?.lines ?? [])
+  const activeWord = isSearching && showMatchArrow
+    ? words.find((word) => word.id === activeWordId && matchedSet.has(word.id))
+    : undefined
+  const arrow = activeWord
+    ? getMatchArrow(scaleBox(activeWord.bbox, scaleX, scaleY), displaySize)
+    : null
 
   return (
     <div className="viewer-scroll">
@@ -90,11 +103,11 @@ export function ScreenshotViewer({
             height={displaySize.height}
             aria-hidden="true"
           >
-            {ocr.lines.map((line) => {
-              const box = scaleBox(line.bbox, scaleX, scaleY)
+            {visibleBoxes.map((item) => {
+              const box = scaleBox(item.bbox, scaleX, scaleY)
               return (
                 <rect
-                  key={line.id}
+                  key={item.id}
                   x={box.x}
                   y={box.y}
                   width={box.width}
@@ -159,6 +172,26 @@ export function ScreenshotViewer({
               )
             })}
           </div>
+        ) : null}
+
+        {arrow ? (
+          <svg
+            className="arrow-layer"
+            width={displaySize.width}
+            height={displaySize.height}
+            aria-hidden="true"
+          >
+            <g transform={`translate(${arrow.x} ${arrow.y}) rotate(${arrow.angle})`}>
+              <path
+                d={`M ${arrow.length} 0 H 0 M 10 -7 L 0 0 L 10 7`}
+                className="match-arrow-outline"
+              />
+              <path
+                d={`M ${arrow.length} 0 H 0 M 10 -7 L 0 0 L 10 7`}
+                className="match-arrow"
+              />
+            </g>
+          </svg>
         ) : null}
       </div>
     </div>

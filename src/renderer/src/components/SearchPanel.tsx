@@ -12,6 +12,8 @@ type SearchPanelProps = {
   onPrevious: () => void
   onSelectMatch: (index: number) => void
   onCopyAll: () => void
+  showMatchArrow: boolean
+  onShowMatchArrowChange: (enabled: boolean) => void
   messages: Messages
 }
 
@@ -25,6 +27,8 @@ export function SearchPanel({
   onPrevious,
   onSelectMatch,
   onCopyAll,
+  showMatchArrow,
+  onShowMatchArrowChange,
   messages
 }: SearchPanelProps): JSX.Element {
   const hasMatches = matchedWords.length > 0
@@ -78,6 +82,15 @@ export function SearchPanel({
             <ChevronDown size={17} />
           </button>
         </div>
+        <label className="arrow-toggle">
+          <span>{messages.showMatchArrow}</span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={showMatchArrow}
+            onChange={(event) => onShowMatchArrowChange(event.target.checked)}
+          />
+        </label>
       </div>
 
       <div className="panel-section">

@@ -177,12 +177,14 @@ button {
 
 .box-layer,
 .highlight-layer,
+.arrow-layer,
 .text-layer {
   position: absolute;
   inset: 0;
 }
 
 .box-layer,
+.arrow-layer,
 .highlight-layer {
   pointer-events: none;
 }
@@ -200,14 +202,77 @@ button {
   z-index: 3;
 }
 
+.arrow-layer {
+  z-index: 5;
+  overflow: visible;
+}
+
+.match-arrow,
+.match-arrow-outline {
+  fill: none;
+  stroke: #dc2626;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.match-arrow-outline {
+  stroke: #ffffff;
+  stroke-width: 8;
+}
+
+.arrow-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #26313d;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.arrow-toggle input {
+  appearance: none;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  padding: 3px;
+  border-radius: 10px;
+  background: #82909f;
+  cursor: pointer;
+}
+
+.arrow-toggle input::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.arrow-toggle input:checked {
+  background: #146c5f;
+}
+
+.arrow-toggle input:checked::before {
+  transform: translateX(14px);
+}
+
+.arrow-toggle input:focus-visible {
+  outline: 3px solid #006fee;
+  outline-offset: 3px;
+}
+
 .word-highlight {
   position: absolute;
-  border: 1px solid rgb(230 168 0 / 0.9);
+  border: 1px solid rgb(220 38 38 / 0.95);
   background: rgb(255 221 77 / 0.3);
 }
 
 .word-highlight.active {
-  border: 2px solid rgb(0 111 238 / 0.9);
+  border: 2px solid rgb(220 38 38 / 0.95);
   background: rgb(0 120 255 / 0.34);
 }
 

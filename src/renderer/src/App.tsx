@@ -9,7 +9,7 @@ import {
   loadLanguagePreference,
   saveLanguagePreference
 } from './lib/languagePreference'
-import { dataUrlToBlob, getMatchedWordIds, moveActiveIndex } from './lib/search'
+import { dataUrlToBlob, getMatchedWordIds, moveActiveIndex, normalizeQuery } from './lib/search'
 import { sortWordsForReadingOrder } from './lib/geometry'
 import type { AppLanguage } from '../../shared/language'
 import type { OCRResponse, OCRWord, ScreenshotPayload } from './types/ocr'
@@ -29,6 +29,7 @@ export function App(): JSX.Element {
   const [ocr, setOcr] = useState<OCRResponse | null>(null)
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(-1)
+  const [showMatchArrow, setShowMatchArrow] = useState(false)
   const [status, setStatus] = useState<AppStatus>('idle')
   const [error, setError] = useState<string | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -209,6 +210,8 @@ export function App(): JSX.Element {
             ocr={ocr}
             matchedIds={matchedIds}
             activeWordId={activeWordId}
+            isSearching={normalizeQuery(query).length > 0}
+            showMatchArrow={showMatchArrow}
             messages={messages}
           />
         </section>
@@ -222,6 +225,8 @@ export function App(): JSX.Element {
           onPrevious={() => moveMatch(-1)}
           onSelectMatch={setActiveIndex}
           onCopyAll={copyAllText}
+          showMatchArrow={showMatchArrow}
+          onShowMatchArrowChange={setShowMatchArrow}
           messages={messages}
         />
       </main>

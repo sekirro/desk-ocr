@@ -19,6 +19,7 @@ export type Messages = {
   searchPlaceholder: string
   previousMatch: string
   nextMatch: string
+  showMatchArrow: string
   recognizedText: string
   copyAll: string
   noOCRResults: string
@@ -57,6 +58,7 @@ const translations: Record<AppLanguage, Messages> = {
     searchPlaceholder: '输入要定位的文字',
     previousMatch: '上一个匹配项',
     nextMatch: '下一个匹配项',
+    showMatchArrow: '箭头定位',
     recognizedText: '识别文本',
     copyAll: '复制全部',
     noOCRResults: '暂无 OCR 结果。',
@@ -93,6 +95,7 @@ const translations: Record<AppLanguage, Messages> = {
     searchPlaceholder: 'Enter text to locate',
     previousMatch: 'Previous match',
     nextMatch: 'Next match',
+    showMatchArrow: 'Show match arrow',
     recognizedText: 'Recognized text',
     copyAll: 'Copy all',
     noOCRResults: 'No OCR results yet.',

@@ -4,6 +4,16 @@ All notable changes to Desk OCR will be documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-02
+
+### Added
+
+- Optional search-result arrow that follows the selected match, including result clicks and next/previous navigation.
+
+### Changed
+
+- Show only matching text boxes while searching; clearing the query restores all OCR line boxes.
+
 ## [0.1.3] - 2026-08-27
 
 ### Added

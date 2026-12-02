@@ -22,6 +22,7 @@ Desk OCR 可以在鼠标所在屏幕拖动选择截图区域，或打开本地�
 - 从本地打开 PNG、JPEG、WebP 或 BMP 图片。
 - 使用 PaddleOCR 识别中英文。
 - 搜索识别文字，并在上一个/下一个结果间跳转。
+- 搜索时只保留命中文字的红框，清空搜索后恢复全部红框。开启搜索框下方的“箭头定位”开关，可用箭头指向当前结果；点击对应匹配项或切换上一个/下一个，箭头会跟随切换。开关默认关闭，无匹配结果时不显示箭头。
 - 直接选择截图上的透明文字，或一键复制全部结果。
 - 无账号、无 API Key、无遥测、无云端上传。
 - 可在“设置”中切换中文或英文界面，首次启动默认使用中文。
@@ -113,6 +114,7 @@ npm run install:python:dev
 | `npm run dev:electron` | 只启动 Electron 应用 |
 | `npm run check` | 执行类型检查、测试、Python lint/格式检查和构建 |
 | `npm run test` | 执行前端单元测试 |
+| `npm run test:ui` | 在独立 Electron 窗口中验证搜索交互，使用固定 OCR 测试数据（需先执行 `npm run build`） |
 | `npm run test:ocr` | 执行不加载 OCR 模型的服务测试 |
 | `npm run build` | 构建 Electron 主进程、preload 和 renderer |
 | `npm run dist:mac` | 完整检查并构建未签名的 macOS arm64 DMG 和 ZIP |
